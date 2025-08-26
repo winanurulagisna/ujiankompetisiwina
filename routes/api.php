@@ -8,6 +8,7 @@ use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\MessageController;
 
 Route::get('/test', function () {
     return response()->json(['message' => 'API jalan 🚀']);
@@ -75,3 +76,7 @@ Route::post('/galleries/upload', [GalleryController::class, 'upload']);
 Route::get('/galleries/post/{postId}', [GalleryController::class, 'getByPost']);
 Route::get('/galleries/standalone', [GalleryController::class, 'getStandalone']);
 Route::get('/galleries/search/{keyword}', [GalleryController::class, 'search']);
+
+# messages
+Route::get('/messages', [MessageController::class, 'index']);
+Route::post('/messages', [MessageController::class, 'store']);
