@@ -9,6 +9,10 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\GalleryController;
 
+Route::get('/test', function () {
+    return response()->json(['message' => 'API jalan 🚀']);
+});
+
 #route user
 Route::get('/user', [UserController::class, 'index']);
 Route::post('/users', [UserController::class, 'store']);
